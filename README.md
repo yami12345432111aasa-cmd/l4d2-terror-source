@@ -23,7 +23,7 @@ One of the libraries is stored with [Git LFS](https://git-lfs.com/) due to its l
 
 ```sh
 git lfs install
-git clone https://github.com/OWNER/REPO.git
+git clone https://github.com/3kh0/left-4-dead-2.git
 ```
 
 You can also use the [GitHub download ZIP](https://github.com/OWNER/REPO/archive/refs/heads/main.zip) function to grab a copy.
