@@ -1,0 +1,73 @@
+//-----------------------------------------------------------------------------
+//	SOURCE_EXE_posix.VPC
+//
+//	Base Settings for Source(TM) Projects
+//-----------------------------------------------------------------------------
+
+$Include "$SRCDIR\vpc_scripts\version.vpc"
+$Include "$SRCDIR\vpc_scripts\source_posix_base.vpc"
+
+$MacroRequired				"SRCDIR"
+$MacroRequired				"OUTBINNAME"	"$PROJECTNAME"
+
+$Include "$SRCDIR\vpc_scripts\loadaddress.vpc"
+
+
+$IgnoreRedundancyWarning	"ON"
+
+$Configuration
+{
+	$General
+	{
+		$ConfigurationType				"Application (.exe)"
+		$GameOutputFile					"$OUTBINDIR/$OUTBINNAME"
+	}
+
+	$Linker
+	{
+			$OutputFile								"$SRCDIR/../game/$OUTBINNAME"
+	}
+}
+
+$Configuration "Release"
+{
+	$PostBuildEvent
+	{
+		$CommandLine		$BASE \
+							"call $SRCDIR\devtools\bin\vsign.exe -sign $OUTBINDIR\$(TargetFileName)" "\n" [$RETAIL]
+
+		$CommandLine		$BASE \
+							"call $SRCDIR\devtools\bin\vsign.exe -signvalve $OUTBINDIR\$(TargetFileName)" "\n" [!$RETAIL]
+	}
+}
+
+$Project
+{
+	$Folder	"Source Files"
+	{
+		$File	"$SRCDIR\public\tier0\memoverride.cpp"
+		{
+			$Configuration
+			{
+				$Compiler
+				{
+					$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+				}
+			}
+		}
+	}
+
+
+	$Folder "Resources"
+	{
+		$File	"$ROOTSCRIPT"
+	}
+	
+	
+	$Folder	"Link Libraries"
+	{
+		$ImpLib tier0
+		$Lib	tier1
+		$ImpLib vstdlib
+	}
+}

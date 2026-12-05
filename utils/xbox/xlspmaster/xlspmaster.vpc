@@ -1,0 +1,51 @@
+//-----------------------------------------------------------------------------
+//	XLSPMASTER.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		"..\..\.."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+
+$Include "$SRCDIR\vpc_scripts\source_exe_win_win32_base.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories		"$BASE,$SRCDIR\common\mysql\include"
+	}
+
+	$Linker
+	{
+		$AdditionalDependencies				"$BASE ws2_32.lib comctl32.lib odbc32.lib odbccp32.lib mysqlclient.lib"
+		$AdditionalLibraryDirectories		"$BASE;$SRCDIR\common\mysql\lib"
+	}
+}
+
+$Project "XLSPMaster"
+{
+	$Folder	"Source Files"
+	{
+		$File	"Master.cpp"
+		$File	"MasterDlg.cpp"
+		$File	"$SRCDIR\common\info_key.cpp"
+	}
+
+	$Folder	"Header Files"
+	{
+		$File	"$SRCDIR\public\tier1\checksum_crc.h"
+		$File	"$SRCDIR\public\tier1\keyvalues.h"
+		//$File	"Resource.h"
+		$File	"MasterDlg.h"
+		$File	"Master.h"
+		$File	"$SRCDIR\common\info_key.h"
+		$File	"$SRCDIR\common\proto_oob.h"
+	}
+
+	$Folder	"Resource Files"
+	{
+		$File	"Master.ico"
+		$File	"Master.rc"
+	}
+}

@@ -1,0 +1,53 @@
+//-----------------------------------------------------------------------------
+//	INPUTSYSTEM.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$macro SRCDIR		".."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+
+$include "$SRCDIR\vpc_scripts\source_dll_base.vpc"
+
+
+$Configuration
+{
+	$Linker
+	{
+		$AdditionalDependencies			"$BASE Winmm.lib" [$WIN32]
+		$SystemLibraries			"iconv" [$OSXALL]
+		$SystemFrameworks			"IOKit;Carbon;ForceFeedback"
+		$SystemLibraries                        "SDL2" [$LINUXALL]
+	}
+}
+
+$Project "inputsystem"
+{
+	$Folder	"Source Files"
+	{
+		$File	"inputsystem.cpp"
+		$File	"inputsystem.h"
+		$File	"joystick.cpp"			[!$POSIX]
+		$File	"joystick_osx.cpp"		[$OSXALL]
+		$File	"joystick_linux.cpp"	[$LINUXALL]
+		$File	"key_translation.cpp"
+		$File	"key_translation.h"
+		$File	"xcontroller.cpp"		[!$POSIX]
+	}
+
+	$Folder	"Public Headers"
+	{
+		$File	"$SRCDIR\public\inputsystem\AnalogCode.h"
+		$File	"$SRCDIR\public\inputsystem\ButtonCode.h"
+		$File	"$SRCDIR\public\inputsystem\iinputsystem.h"
+		$File	"$SRCDIR\public\inputsystem\InputEnums.h"
+		$File	"$SRCDIR\dx9sdk\include\XInput.h"
+	}
+
+	$Folder	"Link Libraries"
+	{
+		$Lib	"tier2"
+	}
+
+
+}

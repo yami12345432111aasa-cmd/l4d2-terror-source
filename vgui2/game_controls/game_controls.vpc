@@ -1,0 +1,50 @@
+//-----------------------------------------------------------------------------
+//	GAME_CONTROLS.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$macro SRCDIR		"..\.."
+$Macro OUTLIBDIR	"$SRCDIR\lib\public"
+
+$include "$SRCDIR\vpc_scripts\source_lib_win32_base.vpc"	[$WIN32||$LINUXALL]
+
+$Configuration
+{
+	$Compiler
+	{
+		$PreprocessorDefinitions			"$BASE;GAMECONTROLS_LIB"
+		$PrecompiledHeaderFile				"Debug/game_controls.pch"
+	}
+}
+
+$Project "game_controls"
+{
+	$Folder	"Source Files"
+	{
+		//$File	"AnimatingImagePanel.cpp"
+		//$File	"AnimationController.cpp"
+		$File	"GameBitmapImagePanel.cpp"
+		//$File	"Image.cpp"
+		//$File	"ImageList.cpp"
+		//$File	"ImagePanel.cpp"
+		//$File	"Label.cpp"
+		//$File	"ScalableImagePanel.cpp"
+		//$File	"SubRectImage.cpp"
+		//$File	"TextEntry.cpp"
+		$File	"GamePanel.cpp"
+		$File	"GameButton.cpp"
+		//$File	"game_controls.cpp"
+	}
+
+	$Folder	"Public Header Files"
+	{
+		$File	"$SRCDIR\public\game_controls\GameBitmapImagePanel.h"
+		$File	"$SRCDIR\public\game_controls\GameButton.h"
+		$File	"$SRCDIR\public\game_controls\GameControls.h"
+		$File	"$SRCDIR\public\game_controls\GamePanel.h"
+		$File	"$SRCDIR\public\tier1\utlmemory.h"
+		$File	"$SRCDIR\public\tier1\utlrbtree.h"
+		$File	"$SRCDIR\public\tier1\utlvector.h"
+	}
+}

@@ -1,0 +1,42 @@
+//============ Copyright (c) Valve Corporation, All rights reserved. ==========
+//
+// In addition to fbx_base.vpc which defines the version, include path and
+// defines for compiling code that utilizes Autodesk FBX SDK, add the lib
+// for linking.  NOTE that this is expecting to link with the DLL version of
+// the FBX SDK and so the appropriate FBX SDK DLL needs to be distributed
+// in game/bin
+// 
+//=============================================================================
+
+$MacroRequired	SRCDIR
+
+$Include "$SRCDIR\vpc_scripts\fbx_base.vpc"
+
+$Macro	FBXLIB_RELEASE	"$FBXDIR\lib\vs2005\x86\fbxsdk-$FBXVER-mt.lib"	[$WIN32 && !$VS2010]
+$Macro	FBXLIB_RELEASE	"$FBXDIR\lib\vs2005\x64\fbxsdk-$FBXVER-mt.lib"	[$WIN64 && !$VS2010]
+// There are issues with VS2005 and the shipped FBX sdk and DEBUG
+// for debug, there's a dependency on the fbx DLL
+$Macro	FBXLIB_DEBUG	"$FBXDIR\lib\vs2005\x86\fbxsdk-$FBXVERd.lib"	[$WIN32 && !$VS2010]
+$Macro	FBXLIB_DEBUG	"$FBXDIR\lib\vs2005\x64\fbxsdk-$FBXVER-mtd.lib"	[$WIN64 && !$VS2010]
+
+$Macro	FBXLIB_RELEASE	"$FBXDIR\lib\vs2010\x86\fbxsdk-$FBXVER-mt.lib"	[$WIN32 && $VS2010]
+$Macro	FBXLIB_RELEASE	"$FBXDIR\lib\vs2010\x64\fbxsdk-$FBXVER-mt.lib"	[$WIN64 && $VS2010]
+$Macro	FBXLIB_DEBUG	"$FBXDIR\lib\vs2010\x86\fbxsdk-$FBXVER-mt.lib"	[$WIN32 && $VS2010]
+$Macro	FBXLIB_DEBUG	"$FBXDIR\lib\vs2010\x64\fbxsdk-$FBXVER-mt.lib"	[$WIN64 && $VS2010]
+
+
+$Configuration "Release"
+{
+	$Linker
+	{
+		$AdditionalDependencies	"$BASE wininet.lib $FBXLIB_RELEASE"	[$WIN32 || $WIN64]
+	}
+}
+
+$Configuration "Debug"
+{
+	$Linker
+	{
+		$AdditionalDependencies	"$BASE wininet.lib $FBXLIB_DEBUG"	[$WIN32 || $WIN64]
+	}
+}

@@ -1,0 +1,147 @@
+//-----------------------------------------------------------------------------
+//	SHADERDX8.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		"..\.."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+$Macro OUTBINNAME	"shaderapidx9"
+
+$include "$SRCDIR\vpc_scripts\source_dll_base.vpc"
+
+
+// Common Configuration
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\dx9sdk\include" [$WIN32 && !$GL]
+		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\x360xdk\include\xbox" [$X360]
+		$AdditionalIncludeDirectories  	"$BASE;..\"
+		$PreprocessorDefinitions		"$BASE;SHADERAPIDX9;SHADER_DLL_EXPORT;PROTECTED_THINGS_ENABLE;strncpy=use_Q_strncpy_instead;_snprintf=use_Q_snprintf_instead"
+		$PreprocessorDefinitions		"$BASE;USE_ACTUAL_DX" [( $WIN32 || $X360 ) && !$GL]
+		$PreprocessorDefinitions		"$BASE;GL_GLEXT_PROTOTYPES;DX_TO_GL_ABSTRACTION" [$GL]
+//		$AdditionalOptions		"/FC"
+	}
+    
+	$Linker
+	{
+		$SystemLibraries                                "iconv" [$OSXALL]
+		$GCC_ExtraLinkerFlags                   		"-L/usr/lib32 -L/usr/lib/i386-linux-gnu" [$LINUXALL]
+		$SystemFrameworks								"Carbon;OpenGL;Quartz;Cocoa;IOKit"
+		$AdditionalDependencies				"$BASE ws2_32.lib" [$WIN32]
+	}
+}
+
+$Configuration "Debug"
+{
+	$Linker [$X360]
+	{
+		$AdditionalDependencies		"$BASE d3dx9d.lib xuirund.lib xuirenderd.lib xaudiod2.lib xmcored.lib"
+	}
+}
+
+$Configuration "Release"
+{
+	$Linker [$X360]
+	{
+		$AdditionalDependencies		"$BASE d3dx9.lib xuirun.lib xuirender.lib xaudio2.lib xmcore.lib"
+	}
+}
+
+$Project "shaderapidx9"
+{
+	$Folder	"Source Files"
+	{
+		$File	"colorformatdx8.cpp"
+		$File	"$SRCDIR\public\filesystem_helpers.cpp"
+		$File	"gpubufferallocator.cpp"					[$X360]
+		$File	"hardwareconfig.cpp"
+		$File	"meshbase.cpp"
+		$File	"meshdx8.cpp"
+		$File	"recording.cpp"								[$WIN32 && !$GL]
+		$File	"shaderapidx8.cpp"
+		$File	"shaderdevicebase.cpp"
+		$File	"shaderapibase.cpp"
+		$File	"shaderdevicedx8.cpp"
+		$File	"shadershadowdx8.cpp"
+		$File	"texturedx8.cpp"
+		$File	"transitiontable.cpp"
+		$File	"cvballoctracker.cpp"
+		$File	"vertexdecl.cpp"
+		$File	"vertexshaderdx8.cpp"
+		$File	"wmi.cpp"									[$WIN32 && !$GL]
+		$File	"textureheap.cpp"							[$X360]
+		$File	"winutils.cpp"							[!$WIN32]
+	}
+
+	$Folder	"DirectX Header Files" [$WIN32 && !$GL]
+	{
+		$File	"$SRCDIR\dx9sdk\include\d3dx9.h"
+		$File	"$SRCDIR\dx9sdk\include\d3dx9anim.h"
+		$File	"$SRCDIR\dx9sdk\include\d3dx9core.h"
+		$File	"$SRCDIR\dx9sdk\include\d3dx9effect.h"
+		$File	"$SRCDIR\dx9sdk\include\d3dx9math.h"
+		$File	"$SRCDIR\dx9sdk\include\d3dx9math.inl"
+		$File	"$SRCDIR\dx9sdk\include\d3dx9mesh.h"
+		$File	"$SRCDIR\dx9sdk\include\d3dx9shader.h"
+		$File	"$SRCDIR\dx9sdk\include\d3dx9shape.h"
+		$File	"$SRCDIR\dx9sdk\include\d3dx9tex.h"
+	}
+
+	$Folder	"Public Header Files"
+	{
+		$File	"$SRCDIR\public\shaderapi\ishaderdevice.h"
+		$File	"$SRCDIR\public\shaderapi\ishaderutil.h"
+		$File	"$SRCDIR\public\shaderapi\ishaderapi.h"
+		$File	"$SRCDIR\public\shaderapi\ishaderdynamic.h"
+		$File	"$SRCDIR\public\shaderapi\ishadershadow.h"
+		$File	"$SRCDIR\public\shaderapi\commandbuffer.h"
+		$File	"$SRCDIR\public\materialsystem\idebugtextureinfo.h"
+		$File	"$SRCDIR\public\materialsystem\ivballoctracker.h"
+		$File	"$SRCDIR\public\materialsystem\shader_vcs_version.h"
+	}
+
+	$Folder	"Header Files"
+	{
+		$File	"TransitionTable.h"
+		$File	"vertexdecl.h"
+		$File	"ColorFormatDX8.h"
+		$File	"dynamicib.h"
+		$File	"dynamicvb.h"
+		$File	"gpubufferallocator.h"			[$X360]
+		$File	"HardwareConfig.h"
+		$File	"MeshBase.h"
+		$File	"IMeshDx8.h"
+		$File	"locald3dtypes.h"
+		$File	"Recording.h"
+		$File	"ShaderAPIDX8.h"
+		$File	"ShaderDeviceBase.h"
+		$File	"ShaderAPIBase.h"
+		$File	"ShaderDeviceDX8.h"
+		$File	"ShaderAPIDX8_Global.h"
+		$File	"ShaderShadowDX8.h"
+		$File	"stubd3ddevice.h"
+		$File	"TextureDX8.h"
+		$File	"vertexshaderdx8.h"
+		$File	"wmi.h"							[$WIN32 && !$GL]
+		$File	"textureheap.h"					[$X360]
+		$File	"..\..\common\infectedwoundrenderdata.h"
+		$File	"dx9hook.h"						[$WIN32 && !$GL]
+		$File	"winutils.h"				[!$WIN32]
+	}
+
+	$Folder	"Link Libraries"
+	{
+		$Lib bitmap
+		$Lib mathlib
+		$Lib tier2
+		$Lib vtf [$X360]
+		$Lib videocfg [$WIN32||$POSIX]
+		$ImpLib togl [!$IS_LIB_PROJECT && $GL]
+		$File	"$SRCDIR\dx9sdk\lib\d3d9.lib" [$WIN32 && !$GL]
+		$File	"$SRCDIR\dx9sdk\lib\d3dx9.lib" [$WIN32 && !$GL]
+		$Lib	"$LIBCOMMON\bzip2"
+	}	
+}

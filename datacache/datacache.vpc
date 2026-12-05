@@ -1,0 +1,63 @@
+//-----------------------------------------------------------------------------
+//	DATACACHE.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$macro SRCDIR		".."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+
+$include "$SRCDIR\vpc_scripts\source_dll_base.vpc"
+
+$Configuration
+{
+	$Linker
+	{
+		$SystemLibraries		"iconv" [$OSXALL]
+	}
+	$Compiler
+	{
+		$PreprocessorDefinitions	"$BASE;MDLCACHE_DLL_EXPORT"
+	}
+}
+
+
+$Project "datacache"
+{
+	$Folder	"Source Files"
+	{
+		$File	"datacache.cpp"
+		$File	"mdlcache.cpp"
+		$File	"resourceaccesscontrol.cpp"
+		$File	"precachesystem.cpp"
+		$File	"$SRCDIR\public\studio.cpp"
+		$File	"$SRCDIR\public\studio_virtualmodel.cpp"
+		$File	"..\common\studiobyteswap.cpp"
+		$File	"$SRCDIR\utils\common\datalinker.cpp"
+	}
+
+	$Folder	"Header Files"
+	{
+		$File	"datacache.h"
+		$File	"datacache_common.h"
+		$File	"$SRCDIR\public\studio.h"
+		$File	"..\common\studiobyteswap.h"
+		$File	"$SRCDIR\utils\common\datalinker.h"
+	}
+
+	$Folder	"Interface"
+	{
+		$File	"$SRCDIR\public\datacache\idatacache.h"
+		$File	"$SRCDIR\public\datacache\imdlcache.h"
+		$File	"$SRCDIR\public\datacache\iresourceaccesscontrol.h"
+		$File	"$SRCDIR\public\datacache\iprecachesystem.h"
+		$File	"$SRCDIR\public\vcollide.h"
+		$File	"$SRCDIR\public\vcollide2.h"
+	}
+	
+	$folder	"Link Libraries"
+	{
+		$lib	tier2
+		$lib	tier3
+	}
+}

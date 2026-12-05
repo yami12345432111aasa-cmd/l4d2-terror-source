@@ -1,0 +1,56 @@
+//-----------------------------------------------------------------------------
+//	matchmaking_left4dead2_ds.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro OUTBINNAME "matchmaking_ds"
+
+$Include "matchmaking_left4dead2_inc.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$PreprocessorDefinitions		"$BASE;MATCHMAKING_DS_DLL;SWDS" 
+	}
+	$Linker
+	{
+		$SystemLibraries				"iconv" [$OSXALL]
+	}
+}
+
+$Configuration	"Debug"
+{
+	$General
+	{
+		$OutputDirectory			".\Debug_$GAMENAME_DS"			[$WIN32||$POSIX]
+		$IntermediateDirectory		".\Debug_$GAMENAME_DS"			[$WIN32||$POSIX]
+
+		$OutputDirectory			".\Debug_$GAMENAME_DS_360"		[$X360]
+		$IntermediateDirectory		".\Debug_$GAMENAME_DS_360"		[$X360]
+	}
+}
+
+$Configuration	"Release"
+{
+	$General
+	{
+		$OutputDirectory			".\Release_$GAMENAME_DS"		[$WIN32||$POSIX]
+		$IntermediateDirectory		".\Release_$GAMENAME_DS"		[$WIN32||$POSIX]
+
+		$OutputDirectory			".\Release_$GAMENAME_DS_360"	[$X360]
+		$IntermediateDirectory		".\Release_$GAMENAME_DS_360"	[$X360]
+	}
+}
+
+$Project "Matchmaking_DS (Left 4 Dead 2)"
+{
+	$Folder	"Link Libraries"
+	{
+		// Linux link order: matchmakingbase_ds depends on gcsdk and must come before.
+		-$Lib	gcsdk [!$X360]
+		$Lib	matchmakingbase_ds
+		$Lib	gcsdk [!$X360]
+	}
+}

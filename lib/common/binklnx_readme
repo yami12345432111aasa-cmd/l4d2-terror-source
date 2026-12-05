@@ -1,0 +1,20 @@
+binklnx.a has a bunch of symbols with the '@' sign in them. This was causing link errors, because, as Pierre-Loup pointed out, '@' has special meaning in shared objects - it denotes the symbol version. For more info, see:
+
+  http://www.trevorpounds.com/blog/?p=33
+  http://ftp.gnu.org/old-gnu/Manuals/ld-2.9.1/html_node/ld_25.html
+
+Pierre-Loup suggested a workaround to fix this: run objcopy to replace all the '@' symbols with '_'. As such:
+
+paste <(nm --extern-only binklnx.a | fgrep "@" | sort | uniq | cut -d' ' -f 3) <(nm --extern-only binklnx.a | fgrep "@" | sort | uniq | cut -d' ' -f 3 | tr '@' ' ') > binklnx_renamed_symbols
+
+You should now have a file like this:
+  ...
+  _real@38000000  _real_38000000
+  _real@3f000000  _real_3f000000
+  _real@3f490fdb  _real_3f490fdb
+  _real@3f800000  _real_3f800000
+  ...
+
+Run objcopy on that:
+
+objcopy --redefine-syms binklnx_renamed_symbols binklnx.a binklnx_fixed.a

@@ -1,0 +1,109 @@
+//-----------------------------------------------------------------------------
+//	LOADADDRESS.VPC
+//
+//	Contains the DLL/EXE Load Addresses. Generates the $LOADADDRESS_??? Macro from
+//	an easily updated table. This feature is primarily to facilitate the mandatory
+//	fixed address specification of 360 DLLs and thus efficient 360 packing of DLLs
+//	into memory.
+//
+//	Format:
+//	$LoadAddressMacro	<MacroName>
+//	{
+//		<ProjectName>	<BaseAddress>
+//	}
+//
+//	$LoadAddressMacroAuto	<MacroName> <BaseAddress>
+//	{
+//		<ProjectName>	<Length>
+//	}
+//
+//	If "ProjectName" is not found, the "MacroName" will not be updated.
+//	"ProjectName" is the internal short project name reference and is usually the name of
+//	the project inside a group definition.
+//
+//	"Length" is either floating point MB or integer bytes, and is used to successively
+//	to determine the next base address. 
+//-----------------------------------------------------------------------------
+
+// Explicitly defined "empty" only for WIN32 only because they are not required for WIN32 projects
+$Macro LOADADDRESS_DEVELOPMENT		" "		[$WIN32]
+$Macro LOADADDRESS_RETAIL			" "		[$WIN32]
+
+$LoadAddressMacro LOADADDRESS_DEVELOPMENT
+{
+	launcher_main			0x82000000	[$X360]
+	simdtest				0x82000000	[$X360]
+}
+
+$LoadAddressMacro LOADADDRESS_RETAIL
+{
+	launcher_main			0x82000000	[$X360]
+	simdtest				0x82000000	[$X360]
+}
+
+// DLL address ranges padded to avoid overlap even for debug builds (160MB of 64KB-page virtual memory available for this)
+$LoadAddressMacroAuto LOADADDRESS_DEVELOPMENT	0x82200000 [$X360]
+{
+	// top of chain, due to licensee lack of source restrictions
+	vphysics				10.0
+
+	tier0					2.0
+	vstdlib					2.0
+	filesystem_stdio		2.5
+	datacache				2.5
+	inputsystem				1.5
+	launcher				2.0
+	SoundEmitterSystem		2.0
+	SceneFileCache			1.5
+	vgui_dll				4.0
+	gameui					8.0
+	vscript					1.0
+
+	materialsystem			5.0
+	vguimatsurface			4.0
+	shaderapidx9			13.0
+	stdshader_dx9			4.5
+	studiorender			7.5
+
+	engine					22.0
+	client					22.5
+	server					25.0
+	matchmaking				8.0
+
+	// transient DLLs
+	vxbdm					1.0
+}
+
+// Retail versions are expected to be minimally packed
+// UNDONE: remove this, there's no point packing for retail (this is a virtual memory range reserved for code!)
+$LoadAddressMacroAuto LOADADDRESS_RETAIL 0x82200000 [$X360]
+{
+	// top of chain, due to licensee lack of source restrictions
+	vphysics				10.0
+
+	tier0					1.0
+	vstdlib					1.0
+	filesystem_stdio		1.0
+	datacache				1.0
+	inputsystem				1.0
+	launcher				1.0
+	SoundEmitterSystem		1.0
+	SceneFileCache			1.0
+	vgui_dll				1.0
+	gameui					2.0
+	vscript					1.0
+
+	materialsystem			1.5
+	vguimatsurface			1.5
+	shaderapidx9			4.0
+	stdshader_dx9			1.5
+	studiorender			4.5
+
+	engine					6.0
+	client					10.5
+	server					15.5
+	matchmaking				8.0
+
+	// transient DLLs
+	vxbdm					0.5
+}

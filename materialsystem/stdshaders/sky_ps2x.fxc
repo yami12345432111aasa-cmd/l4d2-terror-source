@@ -1,0 +1,23 @@
+//========= Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ============//
+
+#include "common_ps_fxc.h"
+
+sampler BaseTextureSampler	: register( s0 );
+HALF4 InputScale			: register( c0 );
+float g_flFogFactor			: register( c3 );
+
+struct PS_INPUT
+{
+	float2 baseTexCoord		: TEXCOORD0;
+};
+
+float4 main( PS_INPUT i ) : COLOR
+{
+	HALF4 color = tex2D( BaseTextureSampler, i.baseTexCoord.xy );
+	color.rgb *= InputScale.rgb;
+	
+	// This is never fogged.
+	float4 o =  FinalOutput( color, 0, PIXEL_FOG_TYPE_NONE, TONEMAP_SCALE_LINEAR );
+	o.xyz = lerp( o.xyz, g_LinearFogColor.rgb, g_flFogFactor );
+	return o;
+}

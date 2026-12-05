@@ -1,0 +1,147 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource1.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource1.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_MASTER DIALOGEX 0, 0, 448, 458
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_OVERLAPPEDWINDOW
+CAPTION "XLSP Master Server"
+MENU IDR_MENU
+FONT 10, "Lucida Console", 700, 0, 0x0
+BEGIN
+    LTEXT           "Totals:",IDC_STATIC,7,38,85,9
+    LTEXT           "Internet:",IDC_STATIC,7,7,85,9
+    LTEXT           "LAN:",IDC_STATIC,7,22,85,9
+    LTEXT           "Profiling Cycle:",IDC_STATIC,7,80,85,9
+    LTEXT           "Transactions:",IDC_STATIC,7,95,85,9
+    LTEXT           "Load (incoming):",IDC_STATIC,7,110,85,9
+    LTEXT           "Load (outgoing):",IDC_STATIC,7,125,85,9
+    LTEXT           "0",IDC_ACTIVE_TOTALS,99,38,246,9
+    LTEXT           "0",IDC_ACTIVE_INTERNET,99,7,246,9
+    LTEXT           "0",IDC_ACTIVE_LAN,99,22,246,9
+    LTEXT           "0",IDC_STATIC_TIME,99,80,246,9
+    LTEXT           "0",IDC_STATIC_TRANSACTIONS,99,95,246,9
+    LTEXT           "0",IDC_STATIC_LOAD_INCOMING,99,110,246,9
+    LTEXT           "0",IDC_STATIC_LOAD_OUTGOING,99,125,246,9
+    CONTROL         "",IDC_LOG,"RichEdit20A",ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_READONLY | WS_BORDER | WS_VSCROLL | WS_HSCROLL,7,140,434,296
+    LTEXT           "Statistics:",IDC_STATIC,7,55,85,9
+    LTEXT           "0",IDC_ACTIVE_STATISTICS,99,55,246,9
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_MASTER, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 441
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 451
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_MASTER              ICON                    "master.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDR_MENU MENU 
+BEGIN
+    POPUP "Options"
+    BEGIN
+        MENUITEM "Clear Log",                   IDM_OPTIONS_CLEARLOG
+        MENUITEM SEPARATOR
+        MENUITEM "List Ports...",               IDM_OPTIONS_LISTPORTS
+        MENUITEM "List Servers...",             IDM_OPTIONS_LISTSERVERS
+        MENUITEM SEPARATOR
+        MENUITEM "Show Packets",                IDM_OPTIONS_SHOWPACKETS
+        MENUITEM "Show Server Traffic",         IDM_OPTIONS_SHOWTRAFFIC
+        MENUITEM SEPARATOR
+        MENUITEM "Log To File",                 IDM_OPTIONS_LOGTOFILE
+        MENUITEM SEPARATOR
+        MENUITEM "Exit",                        IDM_OPTIONS_EXIT
+    END
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

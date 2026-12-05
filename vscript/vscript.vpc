@@ -1,0 +1,200 @@
+//-----------------------------------------------------------------------------
+//	VSCRIPT.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$macro SRCDIR		".."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+$Include "$SRCDIR\vpc_scripts\source_dll_base.vpc"
+
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE,.\languages\squirrel3\include;.\languages\squirrel3\sqplus"
+		$PreprocessorDefinitions		"$BASE;VSCRIPT_DLL_EXPORT"
+	}
+
+	$Linker [$OSXALL]
+	{
+		$SystemLibraries                    "iconv"
+	}
+}
+
+$Configuration "Release"
+{
+	$General	
+	{
+		$WholeProgramOptimization		"Use Link Time Code Generation"
+	}
+}
+
+
+$Project "vscript"
+{
+	$Folder	"Source Files"
+	{
+		$File	"vscript.cpp"
+		$File	".\languages\squirrel3\vsquirrel3\vsquirrel3.cpp" \
+				".\languages\squirrel3\vsquirrel3\sqvector2d.cpp" \
+				".\languages\squirrel3\vsquirrel3\sqvector.cpp" \
+				".\languages\squirrel3\vsquirrel3\sqqangle.cpp" \
+				".\languages\squirrel3\vsquirrel3\sqvector4d.cpp" \
+				".\languages\squirrel3\vsquirrel3\sqquaternion.cpp" \
+				".\languages\squirrel3\vsquirrel3\vsquirrel_test.cpp"
+		{
+			$Configuration
+			{
+				$Compiler
+				{
+					$AdditionalIncludeDirectories	"$BASE,.\languages\squirrel3\include"
+				}
+			}
+		}
+
+
+		$Folder "Script Files"
+		{
+			$File	".\languages\squirrel3\vsquirrel3\init.nut"
+			{
+				$Configuration
+				{
+					$CustomBuildStep
+					{
+						$CommandLine	"perl $SRCDIR\devtools\bin\texttoarray.pl $(InputPath) g_Script_$(InputName)> $(InputDir)$(InputName)_nut.h"
+						$Description	"$(InputFileName) to $(InputName)_nut.h"
+						$Outputs		"$(InputDir)$(InputName)_nut.h"
+					}
+				}
+			}
+			
+			$File ".\languages\squirrel3\sqdbg\serialize_state.nut"
+			{
+				$Configuration
+				{
+					$CustomBuildStep
+					{
+						$CommandLine	"perl $SRCDIR\devtools\bin\texttoarray.pl .\languages\squirrel3\sqdbg\serialize_state.nut  serialize_state_nut> .\languages\squirrel3\sqdbg\serialize_state.inl"
+						$Description	"Generate serialize_state.inl"
+						$Outputs		".\languages\squirrel3\sqdbg\serialize_state.inl"
+					}
+				}
+			}
+		}
+	}
+
+	$Folder	"Header Files"
+	{
+		$File	".\languages\squirrel3\vsquirrel3\vsquirrel3.h"
+		$File	".\languages\squirrel3\vsquirrel3\sqvector2d.h"
+		$File	".\languages\squirrel3\vsquirrel3\sqvector.h"
+		$File	".\languages\squirrel3\vsquirrel3\sqvector4d.h"
+		$File	".\languages\squirrel3\vsquirrel3\sqqangle.h"
+		$File	".\languages\squirrel3\vsquirrel3\sqquaternion.h"
+		$File	".\languages\squirrel3\vsquirrel3\sqplushelpers.h"
+	}
+
+	$Folder	"Interface"
+	{
+		$File	"$SRCDIR\public\vscript\ivscript.h"
+		$File	"$SRCDIR\public\vscript\vscript_templates.h"
+	}
+	
+	$Folder "Squirrel"
+	{
+		$Folder "Header Files"
+		{
+			$File 	".\languages\squirrel3\include\sqdbgserver.h"
+			$File 	".\languages\squirrel3\include\sqrdbg.h"
+			$File 	".\languages\squirrel3\include\sqstdaux.h"
+			$File 	".\languages\squirrel3\include\sqstdblob.h"
+			$File 	".\languages\squirrel3\include\sqstdio.h"
+			$File 	".\languages\squirrel3\include\sqstdmath.h"
+			$File 	".\languages\squirrel3\include\sqstdstring.h"
+			$File 	".\languages\squirrel3\include\sqstdsystem.h"
+			$File 	".\languages\squirrel3\include\squirrel.h"
+		}
+		
+		$Folder "squirrel"
+		{
+			$Folder	"Source Files"
+			{
+				$File 	".\languages\squirrel3\squirrel\sqapi.cpp" \
+						".\languages\squirrel3\squirrel\sqbaselib.cpp" \
+						".\languages\squirrel3\squirrel\sqclass.cpp" \
+						".\languages\squirrel3\squirrel\sqcompiler.cpp" \
+						".\languages\squirrel3\squirrel\sqdebug.cpp" \
+						".\languages\squirrel3\squirrel\sqfuncstate.cpp" \
+						".\languages\squirrel3\squirrel\sqlexer.cpp" \
+						".\languages\squirrel3\squirrel\sqmem.cpp" \
+						".\languages\squirrel3\squirrel\sqobject.cpp" \
+						".\languages\squirrel3\squirrel\sqstate.cpp" \
+						".\languages\squirrel3\squirrel\sqtable.cpp" \
+						".\languages\squirrel3\squirrel\sqvm.cpp" \
+						".\languages\squirrel3\sqdbg\sqrdbg.cpp" \
+						".\languages\squirrel3\sqdbg\sqdbgserver.cpp"
+				{
+					$Configuration 
+					{
+						$Compiler
+						{
+							$AdditionalIncludeDirectories		"$BASE,.\languages\squirrel3\include"
+							$WarningLevel						"Level 3 (/W3)"
+							$PreprocessorDefinitions			"$BASE;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT"
+						}
+					}
+				}
+			}
+
+			$Folder	"Header Files"
+			{
+				$File 	".\languages\squirrel3\squirrel\sqarray.h" \
+						".\languages\squirrel3\squirrel\sqclass.h" \
+						".\languages\squirrel3\squirrel\sqclosure.h" \
+						".\languages\squirrel3\squirrel\sqcompiler.h" \
+						".\languages\squirrel3\squirrel\sqfuncproto.h" \
+						".\languages\squirrel3\squirrel\sqfuncstate.h" \
+						".\languages\squirrel3\squirrel\sqlexer.h" \
+						".\languages\squirrel3\squirrel\sqobject.h" \
+						".\languages\squirrel3\squirrel\sqopcodes.h" \
+						".\languages\squirrel3\squirrel\sqpcheader.h" \
+						".\languages\squirrel3\squirrel\sqstate.h" \
+						".\languages\squirrel3\squirrel\sqstring.h" \
+						".\languages\squirrel3\squirrel\sqtable.h" \
+						".\languages\squirrel3\squirrel\squserdata.h" \
+						".\languages\squirrel3\squirrel\squtils.h" \
+						".\languages\squirrel3\squirrel\sqvm.h"
+			}
+		}
+		$Folder "sqstdlib"
+		{
+			$Folder	"Source Files"
+			{
+				$File 	".\languages\squirrel3\sqstdlib\sqstdaux.cpp"\
+						".\languages\squirrel3\sqstdlib\sqstdblob.cpp" \
+						".\languages\squirrel3\sqstdlib\sqstdmath.cpp" \
+						".\languages\squirrel3\sqstdlib\sqstdrex.cpp" \
+						".\languages\squirrel3\sqstdlib\sqstdstream.cpp" \
+						".\languages\squirrel3\sqstdlib\sqstdstring.cpp"
+				{
+					$Configuration
+					{
+						$Compiler
+						{
+							$AdditionalIncludeDirectories		"$BASE,.\languages\squirrel3\include"
+							$WarningLevel						"Level 3 (/W3)"
+							$PreprocessorDefinitions			"$BASE;PROTECTED_THINGS_DISABLE;VSCRIPT_DLL_EXPORT"
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	$Folder	"Link Libraries"
+	{
+		$Lib	mathlib
+	}
+}

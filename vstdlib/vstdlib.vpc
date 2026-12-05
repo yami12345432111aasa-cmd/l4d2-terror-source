@@ -1,0 +1,121 @@
+//-----------------------------------------------------------------------------
+//	VSTDLIB.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		".."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+
+$include "$SRCDIR\vpc_scripts\source_dll_base.vpc"
+$Configuration
+{
+	$General
+	{
+		// X360 version publishes to some other directory then copies here so we need to tell VPC to track this
+		// or else it won't know what depends on this project.
+		$AdditionalOutputFiles			"$SRCDIR\lib\public\$(TargetName).lib"	[$X360]
+	}
+	
+	$Compiler
+	{
+		$PreprocessorDefinitions	"$BASE;VSTDLIB_DLL_EXPORT"
+		$GCC_ExtraCompilerFlags		"-U_FORTIFY_SOURCE -fno-stack-protector" [$LINUXALL]
+	}
+
+	$Linker
+	{
+		$AdditionalDependencies		"$BASE odbc32.lib odbccp32.lib"			[$WIN32]
+
+		// 360 publishes the import library via a post build step
+		$ImportLibrary				"$(TargetDir)\$(TargetName).lib"		[$X360]	
+
+		// Everyone but 360 build right to the location.
+		$ImportLibrary				"$LIBPUBLIC\$_IMPLIB_PREFIX$OUTBINNAME$_IMPLIB_EXT"	[!$X360]
+
+		// 360 will auto generate a def file for this import library
+		$ModuleDefinitionFile		" "										[$X360]
+		$AdditionalOptions			"$BASE /AUTODEF:xbox\xbox.def"			[$X360]
+		
+		$SystemLibraries			"iconv" [$OSXALL]
+		$SystemFrameworks			"CoreServices" [$OSXALL]	
+		$GCC_ExtraLinkerFlags		"-all_load" [$OSXALL]
+		
+	}
+
+	$PreLinkEvent [$WIN32]
+	{	
+		$CommandLine	"call $SRCDIR\vpc_scripts\valve_p4_edit.cmd $SRCDIR\lib\public\$(TargetName).lib $SRCDIR" "\n" \
+						"$BASE"
+	}
+	
+	$PreLinkEvent [$X360]
+	{
+		// Run a pre-link event to clean the .def file from the last link
+		$CommandLine				"if exist xbox\xbox.def del xbox\xbox.def" "\n" \
+									"$BASE"
+	}
+
+	$PostBuildEvent [$X360]
+	{
+		// Run a post build event to validate the .def file was correctly generated
+		$CommandLine				"perl $SRCDIR\devtools\bin\make360def.pl -checkauto xbox\xbox.def" "\n" \
+									"if exist $(TargetDir)$(TargetName).lib copy $(TargetDir)$(TargetName).lib $SRCDIR\lib\public\$(TargetName).lib" "\n" \
+									"$BASE"
+	}
+	
+	$General [$POSIX]
+	{
+		$GameOutputFile                                 "$OUTBINDIR/$_IMPLIB_DLL_PREFIX$OUTBINNAME$_DLL_EXT"
+	}
+}
+
+$Configuration
+{
+    $Linker
+    {
+	$OutputFile	 	"$(OBJ_DIR)/$_IMPLIB_PREFIX$OUTBINNAME$_IMPLIB_EXT" [$POSIX]
+    }
+}
+
+$Project
+{
+	$folder	"Link Libraries"
+	{
+		-$ImpLib vstdlib
+	}
+}
+
+$Project "vstdlib"
+{
+	$Folder	"Source Files"
+	{
+		$File	"xbox\___FirstModule.cpp"	[$X360]
+		$File	"concommandhash.h"
+		$File	"coroutine.cpp"				[!$X360 && !$OSXALL]
+		$File	"cvar.cpp"
+		$File	"jobthread.cpp"
+		$File	"keyvaluessystem.cpp"
+		$File	"processutils.cpp"			[$WINDOWS]
+		$File	"random.cpp"
+		$File	"vcover.cpp"
+	}
+
+	$Folder	"Public Header Files"
+	{
+		$File	"$SRCDIR\public\vstdlib\cvar.h"
+		$File	"$SRCDIR\public\vstdlib\coroutine.h"
+		$File	"$SRCDIR\public\vstdlib\jobthread.h"
+		$File	"$SRCDIR\public\vstdlib\IKeyValuesSystem.h"
+		$File	"$SRCDIR\public\vstdlib\iprocessutils.h"
+		$File	"$SRCDIR\public\tier1\mempool.h"
+		$File	"$SRCDIR\public\vstdlib\random.h"
+		$File	"$SRCDIR\public\vstdlib\vcover.h"
+		$File	"$SRCDIR\public\vstdlib\vstdlib.h"
+	}
+
+	$Folder "Link Libraries" [$OSXALL]
+	{
+		$DynamicFile   "$SRCDIR\lib\$PLATFORM\coroutine_osx$_STATICLIB_EXT" [$OSXALL]
+	}
+}

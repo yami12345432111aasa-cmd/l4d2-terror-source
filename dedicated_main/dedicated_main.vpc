@@ -1,0 +1,45 @@
+//-----------------------------------------------------------------------------
+//	DEDICATED_MAIN.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		".."
+$Macro OUTBINDIR	"$SRCDIR\..\game"
+
+$Macro OUTBINNAME	"srcds"		[$WIN32]
+$Macro OUTBINNAME	"srcds_linux" 	[$LINUXALL]
+$Macro OUTBINNAME	"srcds_osx" 	[$OSX32 || $OSX64]
+$Include "$SRCDIR\vpc_scripts\source_exe_base.vpc"
+
+$Configuration
+{
+	$Linker
+	{
+		$AdditionalDependencies				"$BASE Advapi32.lib" [$WIN32]
+		$GenerateManifest							"Yes"
+	}
+	
+	$ManifestTool
+	{
+		// Input And Output
+		$AdditionalManifestFiles "dedicated_main.exe.manifest"
+	}
+}
+
+$Project "Dedicated_main"
+{
+	$Folder	"Source Files"
+	{
+		$File	"main.cpp"
+		$File	"$SRCDIR\common\steamappstartup.cpp"
+		$File	"$SRCDIR\common\steamappstartup.h"
+		-$File	"$SRCDIR\public\tier0\memoverride.cpp"
+	}
+
+	$Folder	"Resources" [$WIN32]
+	{
+		$File	"$SRCDIR\launcher\res\launcher.ico"
+		$File	"dedicated_main.rc" 
+	}
+}

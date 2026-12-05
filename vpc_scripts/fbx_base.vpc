@@ -1,0 +1,31 @@
+//============ Copyright (c) Valve Corporation, All rights reserved. ==========
+//
+// FBX Version, include path and defines for compiling code that utilizes
+// Autodesk FBX SDK
+// 
+//=============================================================================
+
+$MacroRequired	SRCDIR
+
+$Macro	FBXVER	"2013.2"
+
+$Macro	FBXDIR	"$SRCDIR\thirdparty\fbx\FbxSdk\$FBXVER"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE;$FBXDIR\include"
+		$PreprocessorDefinitions		"$BASE;FBXSDK_NEW_API"
+	}
+}
+
+$Configuration "Debug"
+{
+	$Compiler
+	{
+		// There are issues with VS2005 and the shipped FBX sdk and DEBUG
+		// for debug, there's a dependency on the fbx DLL
+		$PreprocessorDefinitions		"$BASE;FBXSDK_SHARED"	[!$VS2010]
+	}
+}

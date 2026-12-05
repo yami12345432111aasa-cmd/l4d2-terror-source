@@ -1,0 +1,38 @@
+//-----------------------------------------------------------------------------
+//	XLSPMASTERTEST.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		"..\..\.."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+$Macro OUTBINNAME	"xlspmastertest_linux" [$LINUXALL]
+
+$Include "$SRCDIR\vpc_scripts\source_exe_con_win32_base.vpc" [$WIN32]
+$Include "$SRCDIR\vpc_scripts\source_exe_base.vpc" [$POSIX]
+
+
+$Configuration
+{
+	$Linker
+	{
+		$AdditionalDependencies				"ws2_32.lib comctl32.lib odbc32.lib odbccp32.lib" [$WIN32]
+	}
+}
+
+$Project "xlspmastertest"
+{
+	$Folder	"Source Files"
+	{
+		$File	"mastertest.cpp"
+		$File	"$SRCDIR\common\info_key.cpp"
+	}
+
+	$Folder	"Header Files"
+	{
+		$File	"$SRCDIR\public\tier1\checksum_crc.h"
+		$File	"$SRCDIR\public\tier1\keyvalues.h"
+		$File	"$SRCDIR\common\info_key.h"
+		$File	"$SRCDIR\common\proto_oob.h"
+	}
+}

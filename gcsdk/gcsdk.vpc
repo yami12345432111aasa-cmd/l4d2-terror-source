@@ -1,0 +1,173 @@
+//-----------------------------------------------------------------------------
+//	GCSDK.VPC
+//
+//	Project Script for the Game Coordinator SDK
+//-----------------------------------------------------------------------------
+
+$macro SRCDIR		".."
+
+$include "$SRCDIR\vpc_scripts\steam_lib_base.vpc"
+
+$Configuration
+{
+	$General
+	{
+		// Steam wants dependencies setup for runtime rather than the bare minimum dependencies for build time. 
+		$AdditionalProjectDependencies			"tier0_s;vstdlib_s"
+	}
+	$Compiler
+	{
+		$PreprocessorDefinitions				"$BASE;STEAM"
+		$AdditionalIncludeDirectories			"..\public;$SRCDIR\include;..\public\steam;..\public\tier0;..\public\tier1"
+	}
+}
+
+
+$Configuration "Debug"
+{
+	$Compiler
+	{
+		$Create/UsePrecompiledHeader			"Use Precompiled Header (/Yu)"
+		$EnableC++Exceptions					"No"
+	}
+	$Librarian
+	{
+		$OutputFile								"$SRCDIR\lib\$PLATFORM\debug\gcsdk$_STATICLIB_EXT"
+	}
+
+}
+
+$Configuration "Release"
+{
+	$Compiler
+	{
+		$Create/UsePrecompiledHeader			"Use Precompiled Header (/Yu)"
+		$EnableC++Exceptions					"No"
+	}
+	$Librarian
+	{
+		$OutputFile								"$SRCDIR\lib\$PLATFORM\release\gcsdk$_STATICLIB_EXT"
+	}
+}
+
+// Now include the CRC check since we've included all the other .vpc files we care about.
+$include "$SRCDIR\vpc_scripts\steam_win32_crc_check.vpc"
+
+$Project "gcsdk"
+{
+	$Folder "Source Files"
+	{
+		$File "..\tier1\checksum_crc.cpp"
+		{
+			$Configuration
+			{
+				$Compiler
+				{
+					$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+					$Create/UsePCHThroughFile	"stdafx.h"
+					$PrecompiledHeaderFile		"$(IntDir)/$(TargetName).pch"
+				}
+			}
+		}
+		$File "gcbase.cpp"
+		$File "gcclient.cpp"
+		$File "gcconstants.cpp"
+		$File "gchost.cpp"
+		$File "gclogger.cpp"
+		$File "gcsession.cpp"
+		$File "gcsqlquery.cpp"
+		$File "job.cpp"
+		$File "jobmgr.cpp"
+		$File "jobtime.cpp"
+		$File "..\tier1\mempool.cpp"
+		{
+			$Configuration
+			{
+				$Compiler
+				{
+					$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+					$Create/UsePCHThroughFile	"stdafx.h"
+					$PrecompiledHeaderFile		"$(IntDir)/$(TargetName).pch"
+				}
+			}
+		}
+		$File "..\tier1\tsmempool.cpp"
+		$File "..\public\tier1\tsmultimempool.cpp"
+		$File "messagelist.cpp"
+		$File "netpacket.cpp"
+		$File "netpacketpool.cpp"
+		$File "schemasharedobject.cpp"
+		$File "sharedobject.cpp"
+		$File "sharedobjectcache.cpp"
+		$File "stdafx.cpp"
+		{
+			$Configuration
+			{
+				$Compiler
+				{
+					$Create/UsePrecompiledHeader	"Create Precompiled Header (/Yc)"
+				}
+			}
+		}
+		$File "string_misc.cpp"
+		$File "..\public\misc.cpp"
+		
+		$Folder "SQLAccess"
+		{
+			$File "sqlaccess\columnset.cpp"
+			$File "sqlaccess\record.cpp"
+			$File "sqlaccess\recordinfo.cpp"
+			$File "sqlaccess\schema.cpp"
+			$File "sqlaccess\schemafull.cpp"
+			$File "sqlaccess\schemaupdate.cpp"
+			$File "sqlaccess\sqlaccess.cpp"
+			$File "sqlaccess\sqlrecord.cpp"
+			$File "sqlaccess\sqlutil.cpp"
+		}
+	}
+	$Folder "Header Files"
+	{
+		$File "..\public\tier1\checksum_crc.h"
+		$File "gcbase.h"
+		$File "gcclient.h"
+		$File "gcclientsdk.h"
+		$File "gcconstants.h"
+		$File "gclogger.h"
+		$File "gchost.h"
+		$File "gcjob.h"
+		$File "gcclientjob.h"
+		$File "gcmsg.h"
+		$File "gcsdk.h"
+		$File "gcsession.h"
+		$File "gcsqlquery.h"
+		$File "..\public\tier1\mempool.h"
+		$File "..\public\tier1\tsmempool.h"
+		$File "..\public\tier1\tsmultimempool.h"
+		$File "job.h"
+		$File "jobmgr.h"
+		$File "jobtime.h"
+		$File "messagelist.h"
+		$File "msgbase.h"
+		$File "netpacket.h"
+		$File "netpacketpool.h"
+		$File "refcount.h"
+		$File "schemasharedobject.h"
+		$File "sharedobject.h"
+		$File "sharedobjectcache.h"
+		$File "string_misc.h"
+		$File "stdafx.h"
+		$File "..\public\misc.h"
+		$Folder "SQLAccess"
+		{
+			$File "sqlaccess\columnset.h"
+			$File "sqlaccess\record.h"
+			$File "sqlaccess\recordinfo.h"
+			$File "sqlaccess\schema.h"
+			$File "sqlaccess\schemafull.h"
+			$File "sqlaccess\schemaupdate.h"
+			$File "sqlaccess\sqlaccess.h"
+			$File "sqlaccess\sqlrecord.h"
+			$File "sqlaccess\sqlutil.h"
+		}
+	}
+}

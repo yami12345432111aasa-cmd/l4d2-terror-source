@@ -1,0 +1,65 @@
+//-----------------------------------------------------------------------------
+//	PET.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		"..\.."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin\tools"
+
+$Include "$SRCDIR\vpc_scripts\source_dll_win32_base.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories		"$BASE,.\,$SRCDIR\game\shared"
+		$PreprocessorDefinitions			"$BASE;PET_EXPORTS;USE_BLOBULATOR"
+	}
+
+	$Linker
+	{
+		$AdditionalDependencies				"$BASE Psapi.lib"
+	}
+}
+
+$Project "Pet"
+{
+	$Folder	"Source Files"
+	{
+		$File	"$SRCDIR\public\interpolatortypes.cpp"
+		$File	"particlesystemdefinitionbrowser.cpp"
+		$File	"particlesystempropertiescontainer.cpp"
+		$File	"petdoc.cpp"
+		$File	"pettool.cpp"
+		$File	"$SRCDIR\public\registry.cpp"
+		$File	"$SRCDIR\public\vgui_controls\vgui_controls.cpp"
+	}
+	
+	$Folder	"Header Files"
+	{
+		$File	"$SRCDIR\public\mathlib\mathlib.h"
+		$File	"particlesystemdefinitionbrowser.h"
+		$File	"particlesystempropertiescontainer.h"
+		$File	"petdoc.h"
+		$File	"pettool.h"
+	}
+
+	$Folder	"Link Libraries"
+	{
+		$Lib	"$SRCDIR\lib\public\bitmap"
+		$Lib	"$SRCDIR\lib\public\datamodel"
+		$Lib	"$SRCDIR\lib\public\dme_controls"
+		$Lib	"$SRCDIR\lib\public\dmserializers"
+		$Lib	"$SRCDIR\lib\public\dmxloader"
+		$Lib	"$SRCDIR\lib\public\mathlib"
+		$Lib	"$SRCDIR\lib\public\matsys_controls"
+		$Lib	"$SRCDIR\lib\public\movieobjects"
+//		$Lib	"$SRCDIR\lib\common\blobulator"
+		$Lib	"$SRCDIR\lib\public\particles"
+		$Lib	"$SRCDIR\lib\public\tier2"
+		$Lib	"$SRCDIR\lib\public\tier3"
+		$Lib	"$SRCDIR\lib\public\toolutils"
+		$Lib	"$SRCDIR\lib\public\vgui_controls"
+	}
+}

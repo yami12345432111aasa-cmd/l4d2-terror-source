@@ -1,0 +1,122 @@
+//-----------------------------------------------------------------------------
+//	GCSDK.VPC
+//
+//	Project Script for the Game Coordinator SDK
+//-----------------------------------------------------------------------------
+
+$macro SRCDIR		".."
+
+$include "$SRCDIR\vpc_scripts\source_lib_base.vpc"
+
+$Configuration
+{
+	$General
+	{
+		// Steam wants dependencies setup for runtime rather than the bare minimum dependencies for build time. 
+		//$AdditionalProjectDependencies			"tier0;vstdlib"
+	}
+	$Compiler
+	{
+		//$PreprocessorDefinitions				"$BASE;STEAM"
+		$AdditionalIncludeDirectories			"$SRCDIR\gcsdk\steamextra;..;..\public;..\public\gcsdk;."
+		$Create/UsePrecompiledHeader			"Use Precompiled Header (/Yu)"			[$WINDOWS]
+		// Fix the bizarre "LNK4206: precompiled type information not found" warnings.
+		$AdditionalOptions				"$BASE /YlGCSDK_PCH_Symbol"						[$WINDOWS]
+	}
+}
+
+$Project "gcsdk"
+{
+	$Folder "Source Files"
+	{
+		$File "gcbase.cpp"
+		$File "gcclient.cpp"
+		$File "gcconstants.cpp"
+		$File "gchost.cpp"
+		$File "gclogger.cpp"
+		$File "gcmsg.cpp"
+		$File "gcsession.cpp"
+		$File "gcsqlquery.cpp"
+		$File "job.cpp"
+		$File "jobmgr.cpp"
+		$File "jobtime.cpp"
+		$File "steamextra\tier1\tsmempool.cpp"
+		$File "steamextra\tier1\tsmultimempool.cpp"
+		$File "messagelist.cpp"
+		$File "netpacket.cpp"
+		$File "netpacketpool.cpp"
+		$File "schemasharedobject.cpp"
+		$File "sharedobject.cpp"
+		$File "sharedobjectcache.cpp"
+		$File "stdafx.cpp"
+		{
+			$Configuration
+			{
+				$Compiler
+				{
+					$Create/UsePrecompiledHeader	"Create Precompiled Header (/Yc)" [$WINDOWS]
+				}
+			}
+		}
+		$File "string_misc.cpp"
+		$File "steamextra\misc.cpp"
+		
+		$Folder "SQLAccess"
+		{
+			$File "sqlaccess\columnset.cpp"
+			$File "sqlaccess\record.cpp"
+			$File "sqlaccess\recordinfo.cpp"
+			$File "sqlaccess\schema.cpp"
+			$File "sqlaccess\schemafull.cpp"
+			$File "sqlaccess\schemaupdate.cpp"
+			$File "sqlaccess\sqlaccess.cpp"
+			$File "sqlaccess\sqlrecord.cpp"
+			$File "sqlaccess\sqlutil.cpp"
+		}
+	}
+	$Folder "Header Files"
+	{
+		$File "$SRCDIR\public\gcsdk\enumutils.h"
+		$File "$SRCDIR\public\gcsdk\gcbase.h"
+		$File "$SRCDIR\public\gcsdk\gcclient.h"
+		$File "$SRCDIR\public\gcsdk\gcclientsdk.h"
+		$File "$SRCDIR\public\gcsdk\gcconstants.h"
+		$File "$SRCDIR\public\gcsdk\gclogger.h"
+		$File "$SRCDIR\public\gcsdk\gchost.h"
+		$File "$SRCDIR\public\gcsdk\gcjob.h"
+		$File "$SRCDIR\public\gcsdk\gcclientjob.h"
+		$File "$SRCDIR\public\gcsdk\gcmsg.h"
+		$File "$SRCDIR\public\gcsdk\gcsdk.h"
+		$File "$SRCDIR\public\gcsdk\gcschema.h"
+		$File "$SRCDIR\public\gcsdk\gcsession.h"
+		$File "$SRCDIR\public\gcsdk\gcsqlquery.h"
+		$File "steamextra\tier1\tsmempool.h"
+		$File "steamextra\tier1\tsmultimempool.h"
+		$File "$SRCDIR\public\gcsdk\job.h"
+		$File "$SRCDIR\public\gcsdk\jobmgr.h"
+		$File "$SRCDIR\public\gcsdk\jobtime.h"
+		$File "$SRCDIR\public\gcsdk\messagelist.h"
+		$File "$SRCDIR\public\gcsdk\msgbase.h"
+		$File "$SRCDIR\public\gcsdk\netpacket.h"
+		$File "$SRCDIR\public\gcsdk\netpacketpool.h"
+		$File "$SRCDIR\public\gcsdk\refcount.h"
+		$File "$SRCDIR\public\gcsdk\schemasharedobject.h"
+		$File "$SRCDIR\public\gcsdk\sharedobject.h"
+		$File "$SRCDIR\public\gcsdk\sharedobjectcache.h"
+		$File "$SRCDIR\public\gcsdk\string_misc.h"
+		$File "stdafx.h"
+		$File "steamextra\misc.h"
+		$Folder "SQLAccess"
+		{
+			$File "$SRCDIR\public\gcsdk\sqlaccess\columnset.h"
+			$File "$SRCDIR\public\gcsdk\sqlaccess\record.h"
+			$File "$SRCDIR\public\gcsdk\sqlaccess\recordinfo.h"
+			$File "$SRCDIR\public\gcsdk\sqlaccess\schema.h"
+			$File "$SRCDIR\public\gcsdk\sqlaccess\schemafull.h"
+			$File "$SRCDIR\public\gcsdk\sqlaccess\schemaupdate.h"
+			$File "$SRCDIR\public\gcsdk\sqlaccess\sqlaccess.h"
+			$File "$SRCDIR\public\gcsdk\sqlaccess\sqlrecord.h"
+			$File "$SRCDIR\public\gcsdk\sqlaccess\sqlutil.h"
+		}
+	}
+}

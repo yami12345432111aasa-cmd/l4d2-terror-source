@@ -1,0 +1,64 @@
+//-----------------------------------------------------------------------------
+//	BSPPACK.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$macro SRCDIR		"..\.."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+
+$include "$SRCDIR\vpc_scripts\source_dll_base.vpc"
+
+
+$Configuration
+{
+	$Compiler
+	{
+		$PreprocessorDefinitions		"$BASE;BSPPACK_EXPORTS"	
+		$PreprocessorDefinitions		"$BASE;WIN_ERROR;_USRDLL"						[$WIN32]
+		$PreprocessorDefinitions		"$BASE;WIN_ERROR;_USRDLL;BSP_USE_LESS_MEMORY"	[$X360]
+		$AdditionalIncludeDirectories	"..\common;$BASE"
+	}
+	$Linker
+	{
+			$SystemLibraries                                                        "iconv" [$OSXALL]
+	}
+}
+
+$Project "bsppack"
+{
+	$Folder	"Source Files"
+	{
+		$File	"..\common\bsplib.cpp"
+		$File	"$SRCDIR\utils\common\cmdlib.cpp"
+		$File	"$SRCDIR\utils\common\datalinker.cpp"
+		$File	"bsppack.cpp"
+		$File	"$SRCDIR\public\collisionutils.cpp"
+		$File	"$SRCDIR\public\filesystem_helpers.cpp"
+		$File	"$SRCDIR\public\filesystem_helpers.h"
+		$File	"$SRCDIR\public\filesystem_init.cpp"
+		$File	"..\common\filesystem_tools.cpp"
+		$File	"..\common\filesystem_tools.h"
+		$File	"$SRCDIR\public\lumpfiles.cpp"
+		$File	"..\common\scriplib.cpp"
+		$File	"$SRCDIR\public\zip_utils.cpp"
+		$File	"$SRCDIR\filesystem\linux_support.cpp" [$POSIX]
+	}
+
+	$Folder	"Public Header Files"
+	{
+		$File	"$SRCDIR\Public\ibsppack.h"
+		$File	"$SRCDIR\Public\bspfile.h"
+		$File	"$SRCDIR\Common\lzma\lzma.h"
+	}
+
+	$Folder	"Link Libraries"
+	{
+		$Lib	mathlib
+		$Lib	tier2
+		$Lib	lzma [$POSIX]
+		$Lib	"$SRCDIR\lib\common\vc8\lzma" [$WIN32]
+		$Lib	"$SRCDIR\lib\common\vc8\libmad" [$WIN32]
+	}
+
+}

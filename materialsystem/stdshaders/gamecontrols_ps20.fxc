@@ -1,0 +1,27 @@
+//===== Copyright (c) 1996-2008, Valve Corporation, All rights reserved. ======//
+
+
+sampler Texture1Sampler	: register( s0 );
+sampler Texture2Sampler	: register( s1 );
+sampler Texture3Sampler	: register( s2 );
+
+struct PS_INPUT
+{
+	float3 vTexCoord	: TEXCOORD0;
+	float4 vColor		: TEXCOORD1;
+};
+
+float4 main( PS_INPUT i ) : COLOR
+{
+	float4 color1 = tex2D( Texture1Sampler, i.vTexCoord.xy );
+	float4 color2 = tex2D( Texture2Sampler, i.vTexCoord.xy );
+	float4 color3 = tex2D( Texture3Sampler, i.vTexCoord.xy );
+
+	float flWeight3 = step( 1.5f, i.vTexCoord.z );	// flWeight3 is 1 if z >= 1.5 
+	float flWeight1 = step( i.vTexCoord.z, 0.5f );	// flWeight1 is 1 if 0.5 >= z
+	float flWeight2 = 1.0f - flWeight1 - flWeight3; // flWeight2 is 1 if 0.5 < z < 1.5
+		
+	float4 c = flWeight1 * color1 + flWeight2 * color2 + flWeight3 * color3;
+	c *= i.vColor;
+	return c;
+}
